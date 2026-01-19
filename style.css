@@ -1,0 +1,114 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    /* FIX: Body par pehli image set rakhein taaki loop ke waqt gap na aaye */
+    background-image: url('./public/image\ 11.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* Background Slider Logic */
+
+#bg-slider {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    /* Smooth transition */
+    transition: background-image 1s ease-in-out; 
+}
+ 
+
+
+/* Overlay to make text readable */
+#bg-slider::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Dark overlay */
+}
+
+.container {
+    z-index: 1;
+}
+
+.bio-card {
+    background: rgba(7, 7, 7, 0.15); /* Glassmorphism effect */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(5, 4, 4, 0.2);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 400px;
+    color: rgb(0, 0, 0);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.profile-img {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid #020202;
+    margin-bottom: 20px;
+    object-fit: cover;
+}
+
+h1 { font-size: 28px; margin-bottom: 5px; }
+
+.title {
+    font-size: 18px;
+    color: #ff0202;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.description {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #000000;
+}
+
+.social-links a {
+    
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Buttons ke beech jagah */
+    flex-wrap: nowrap; /* Ek hi line mein rakhne ke liye */
+    margin-top: 20px;
+
+}
+
+.social-links a {
+    text-decoration: none;
+    color: rgb(15, 14, 14);
+    font-weight: 600;
+    padding: 8px 15px;
+    border: 1px solid rgb(7, 7, 7);
+    border-radius: 20px;
+    transition: 0.3s;
+    font-size: 14px;
+    white-space: nowrap; /* Text line break na ho */
+}
+.social-links a:hover {
+    background: white;
+    color: black;
+}
